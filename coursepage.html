@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#6d3bd7",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#e9ddff",
+                    "on-primary-container": "#23005c",
+                    "secondary": "#62259b",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#f0dbff",
+                    "on-secondary-container": "#2c0051",
+                    "tertiary": "#7e5700",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#ffdcbb",
+                    "on-tertiary-container": "#2c1700",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#410002",
+                    "background": "#f7f9fb",
+                    "on-background": "#1b1b1f",
+                    "surface": "#f7f9fb",
+                    "on-surface": "#1b1b1f",
+                    "surface-variant": "#e7e0eb",
+                    "on-surface-variant": "#49454f",
+                    "outline": "#7a757f",
+                    "outline-variant": "#cbc4cf",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-container": "#eceef0",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-container-highest": "#e1e2e4",
+                    "surface-bright": "#f7f9fb",
+                    "surface-dim": "#d8dadc"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "0.5rem",
+                    "xl": "1rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "48px",
+                    "xl": "40px",
+                    "xs": "4px",
+                    "lg": "24px",
+                    "base": "4px",
+                    "2xl": "64px",
+                    "sm": "8px",
+                    "margin-mobile": "16px",
+                    "md": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-pill {
+            background: var(--tw-primary-container);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-24">
+<!-- Top Navigation Bar -->
+<header class="bg-surface/80 backdrop-blur-[20px] text-primary font-headline-md text-headline-md docked full-width top-0 sticky z-50 border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-[1280px] mx-auto">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="menu">menu</span>
+</button>
+<h1 class="font-display-lg text-headline-md font-bold text-primary tracking-tight">Lumina</h1>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary/10 overflow-hidden shadow-sm">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A high-quality professional headshot of a person with a friendly expression, set against a soft-focus minimalist background. The lighting is bright and clean, following a modern tech aesthetic. The overall color palette is neutral with soft purple undertones to match the e-learning brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy8DZsjxGIz5rAagdP4U0V_DwH1n7T3S6UnIND03Ji8MDfQmQ3edzooLyJWiMUEcXBSMHiFjQxLn2TC2KcFoD1TWMfnoHWgFryvO0uCr1FSUSntielzsOX_Hc8QX668EhlxXv2emXa5H59BCDhudd2y2Yb0segWZBWl2l_YS-KFMEsEn8L9LLm6hGH_gtls9gJxRMBgLQrMNNdfRYSklWCO9sQljLoVMI9athqsV1MbzEqEHDYOrxtDMeXeIClK5TB0c5TLLCVPRE"/>
+</div>
+</div>
+</header>
+<main class="max-w-[1280px] mx-auto">
+<!-- Video Player Section (Kept Dark for Focus) -->
+<section class="relative w-full aspect-video bg-[#0c0c0e] overflow-hidden shadow-xl">
+<div class="absolute inset-0 flex items-center justify-center group cursor-pointer">
+<img alt="Video Thumbnail" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="A wide-angle cinematic shot of a sleek, dark-themed futuristic workspace with multiple glowing screens displaying complex data visualizations and e-learning code. The lighting is moody with deep purples and cool blues, creating a high-tech atmosphere for a premium learning experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZKgsEkE5HE5BKZcqvubcNDR1ugE3wFH80Jqwvu5JEr0GyKZV0b9wloEMZIiz89-tLj49hdKQiTqIldaFZ58cKVuQkfF7Zox9JE_mbK803bMaqhNfNdko5fuHOcCDB7HLhcQECsN9_1t8bsarWrhfUDn2qBoeNh2UAJAph9KBVou1MSh0i4JFJt0PaXtdM8l2Y7GtiKX17-4z0RSX-kY61CBTA3gOjisSzkLV5T_Xo_QvBgaGW_aXZESbLNHwXd3LV6pTPHmi3FYE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80"></div>
+<!-- Player Controls Overlay (Glassmorphism) -->
+<div class="z-10 bg-white/10 backdrop-blur-md rounded-full p-6 border border-white/20 active:scale-90 transition-transform shadow-[0_0_40px_rgba(109,59,215,0.4)]">
+<span class="material-symbols-outlined text-white text-5xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<!-- Bottom Player Bar -->
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/90 to-transparent">
+<div class="h-1 w-full bg-white/20 rounded-full mb-4 overflow-hidden">
+<div class="h-full w-1/3 bg-primary shadow-[0_0_10px_rgba(109,59,215,0.6)]"></div>
+</div>
+<div class="flex items-center justify-between text-white/90 text-sm">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-white" data-icon="pause">pause</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-white" data-icon="volume_up">volume_up</span>
+<span class="font-label-sm font-medium">12:45 / 45:00</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-white" data-icon="settings">settings</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-white" data-icon="fullscreen">fullscreen</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Content Area -->
+<div class="px-margin-mobile py-lg">
+<!-- Mark Complete Button -->
+<button class="w-full py-4 mb-lg rounded-full bg-primary text-on-primary font-bold shadow-lg shadow-primary/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                Mark Complete
+            </button>
+<!-- Course Title & Metadata -->
+<div class="mb-xl">
+<div class="flex flex-wrap gap-2 mb-sm">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container rounded-full text-label-sm font-semibold">Module 4</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-label-sm font-medium">45 Minutes</span>
+</div>
+<h2 class="text-headline-lg-mobile font-bold text-on-surface mb-2">Architecting Scalable Design Systems</h2>
+<p class="text-body-md text-on-surface-variant">Deep dive into tokens, component logic, and cross-platform consistency for modern UI frameworks.</p>
+</div>
+<!-- Lessons Accordion -->
+<div class="space-y-4">
+<h3 class="text-label-sm font-bold text-on-surface-variant uppercase tracking-widest mb-4">Course Lessons</h3>
+<!-- Accordion Item 1 (Active/Open) -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between p-4 bg-surface-container-low/50">
+<div class="flex items-center gap-3">
+<span class="text-primary font-bold font-label-sm">01</span>
+<span class="font-headline-md text-[16px] text-on-surface font-semibold">The Anatomy of a Token</span>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="expand_less">expand_less</span>
+</div>
+<div class="p-4 space-y-3">
+<div class="flex items-center gap-3 p-3 rounded-lg bg-primary-container text-on-primary-container border border-primary/10">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="play_circle" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+<span class="text-sm font-label-md font-semibold">Introduction to Semantic Colors</span>
+<span class="ml-auto text-xs opacity-70">05:20</span>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg hover:bg-surface-container transition-colors group">
+<span class="material-symbols-outlined text-on-surface-variant text-sm group-hover:text-primary" data-icon="play_circle">play_circle</span>
+<span class="text-sm font-label-md text-on-surface">Spacing Scale &amp; Vertical Rhythm</span>
+<span class="ml-auto text-xs text-on-surface-variant">12:45</span>
+</div>
+</div>
+</div>
+<!-- Accordion Item 2 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<span class="text-on-surface-variant font-bold font-label-sm">02</span>
+<span class="font-headline-md text-[16px] text-on-surface font-semibold">Component Logic &amp; Variants</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Accordion Item 3 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<span class="text-on-surface-variant font-bold font-label-sm">03</span>
+<span class="font-headline-md text-[16px] text-on-surface font-semibold">Documentation &amp; Handoff</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center py-3 px-4 bg-surface/90 backdrop-blur-[20px] border-t border-outline-variant/30 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] z-50 rounded-t-xl md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-[10px] mt-1">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-sm text-[10px] mt-1">Explore</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary bg-primary-container rounded-xl px-4 py-1.5 active:scale-90 transition-all">
+<span class="material-symbols-outlined" data-icon="school" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-label-sm text-[10px] mt-1 font-bold">Learning</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-[10px] mt-1">Profile</span>
+</div>
+</nav>
+<!-- Progress Tracking FAB -->
+<button class="fixed bottom-24 right-4 w-14 h-14 bg-secondary text-on-secondary rounded-full flex items-center justify-center shadow-xl active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</button>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-12 border-t border-outline-variant/30 mt-2xl">
+<div class="max-w-[1280px] mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="text-primary font-bold text-headline-md">Lumina</div>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-all text-label-sm font-medium" href="#">Privacy</a>
+<a class="text-on-surface-variant hover:text-primary transition-all text-label-sm font-medium" href="#">Terms</a>
+<a class="text-on-surface-variant hover:text-primary transition-all text-label-sm font-medium" href="#">Support</a>
+</div>
+<p class="font-body-md text-label-sm text-on-surface-variant/70">© 2024 Lumina E-Learning. Elevated Knowledge.</p>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina Student Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-container": "#e9ddff",
+                      "tertiary-container": "#ffdcbb",
+                      "surface-container-highest": "#e1e2e4",
+                      "tertiary-fixed-dim": "#ffb869",
+                      "tertiary": "#8b5cf6", // Using brand primary for tertiary in light mode
+                      "on-primary-fixed-variant": "#5516be",
+                      "outline-variant": "#c9c5d0",
+                      "outline": "#79747e",
+                      "surface-container-low": "#f7f9fb",
+                      "on-surface": "#1d1b20",
+                      "secondary-fixed": "#f0dbff",
+                      "primary-fixed": "#e9ddff",
+                      "on-secondary-container": "#23005c",
+                      "secondary-fixed-dim": "#ddb8ff",
+                      "primary": "#8b5cf6",
+                      "primary-container": "#e9ddff",
+                      "on-error": "#ffffff",
+                      "on-error-container": "#410002",
+                      "surface-dim": "#d8dadc",
+                      "on-tertiary-fixed": "#2c1700",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#1d1b20",
+                      "on-tertiary-container": "#2c1700",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed-variant": "#62259b",
+                      "inverse-on-surface": "#f4eff4",
+                      "on-tertiary-fixed-variant": "#673d00",
+                      "inverse-surface": "#313033",
+                      "on-secondary-fixed": "#2c0051",
+                      "secondary": "#62259b",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface-variant": "#49454f",
+                      "surface-container": "#eceef0",
+                      "tertiary-fixed": "#ffdcbb",
+                      "inverse-primary": "#d0bcff",
+                      "surface-bright": "#f7f9fb",
+                      "error-container": "#f9dedc",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#e7e0eb",
+                      "on-primary-container": "#23005c",
+                      "error": "#b3261e",
+                      "surface-tint": "#8b5cf6",
+                      "surface": "#f7f9fb",
+                      "surface-container-high": "#e7e9eb",
+                      "on-primary-fixed": "#23005c",
+                      "primary-fixed-dim": "#d0bcff",
+                      "background": "#f7f9fb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.5rem",
+                      "lg": "0.5rem",
+                      "xl": "1rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "48px",
+                      "xl": "40px",
+                      "xs": "4px",
+                      "lg": "24px",
+                      "base": "4px",
+                      "2xl": "64px",
+                      "sm": "8px",
+                      "margin-mobile": "16px",
+                      "md": "16px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "label-md": ["Inter"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "headline-lg-mobile": ["Plus Jakarta Sans"],
+                      "label-sm": ["Inter"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .light-glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.05);
+        }
+        .progress-glow {
+            box-shadow: 0 0 8px rgba(139, 92, 246, 0.2);
+        }
+        body {
+            background-color: #f7f9fb;
+            color: #1d1b20;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 bg-surface">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest/80 backdrop-blur-[20px] text-primary font-headline-md text-headline-md docked full-width top-0 sticky z-50 border-b border-surface-container shadow-sm">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full max-w-[1280px] mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-95 transition-transform" data-icon="menu">menu</span>
+<h1 class="font-display-lg text-headline-md font-bold text-on-surface tracking-tight">Lumina</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/20 active:scale-95 transition-transform">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional studio portrait of a young adult student with a warm, focused expression. The background is a soft, blurred library setting with subtle purple neon light accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGFiaDmYPhOQy9myfXTK3rkZ85Ps8aMzSP7ZiT_Q2a1pZ1h7dAJUDI-LV1ir-vlPv02po0mLwXs9DuGwZBNKkIvGFPPAu17oMnL8Br4AKq_pubAQuyMHTPAMPI96yX_Xeyea03VPE9BOWSjFHBAsp7O-OWpScq9z3G2ttMiJ3hci05SRsJ1tTRyrIv4fq26bnJlBxJkAnV4EcAspd8X-9ym11cEMH1K3genSB5nD9ygMnRzpMFGTI98wOZaSDzoml0yTv1ErluvE0"/>
+</div>
+</div>
+</header>
+<main class="px-margin-mobile py-lg max-w-[1280px] mx-auto">
+<!-- Welcome Section -->
+<section class="mb-xl">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-xs">Welcome back, Alex</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">You've completed 75% of your weekly goals.</p>
+</section>
+<!-- Daily Goal Circular Widget -->
+<section class="mb-xl">
+<div class="light-glass-card rounded-xl p-lg flex items-center justify-between">
+<div class="space-y-1">
+<h3 class="font-headline-md text-headline-md text-on-surface">Daily Goal</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">45 / 60 mins studied</p>
+<div class="pt-2">
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" data-icon="bolt">bolt</span>
+                            12 Day Streak
+                        </span>
+</div>
+</div>
+<div class="relative w-24 h-24">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary progress-glow" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="62.8" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-headline-md text-headline-md text-primary">75%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Courses in Progress -->
+<section class="mb-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Courses in Progress</h3>
+<button class="text-primary font-label-md text-label-md font-semibold">View all</button>
+</div>
+<div class="grid gap-gutter">
+<!-- Course Card 1 -->
+<div class="light-glass-card rounded-xl overflow-hidden group active:scale-[0.98] transition-transform">
+<div class="h-32 w-full relative">
+<img class="w-full h-full object-cover" data-alt="A high-tech digital environment featuring complex network visualizations and glowing purple data nodes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADaih_niHJXV8lnGnrYoQg7g-uxMAht6zb7XAIjZjvQxDhDdTUaXN5EAUWaBd6msY7sEnPy6-EHYcLlHUogmXdNHDdVgm8PX-7RaoDX1ArPT95Qxqfjc1N2iFKKIe1KhCHByrheWDLdznaizUjLfY7Rn47cINNJc2EIXemRtNXrUa8uG1Z0_Cr0UGJnmN13jFF9pGxqSwuHghn6dNl0vxRO0Bcv0WQUZyyK9Ar7nVwNMgkEwLkbL0tpdNW9ANuzck__F1cot3JcNU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/90 to-transparent"></div>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-sm">
+<h4 class="font-headline-md text-body-lg font-semibold text-on-surface">Advanced UI Design</h4>
+<span class="material-symbols-outlined text-outline cursor-pointer" data-icon="more_vert">more_vert</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span>Progress</span>
+<span>68%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary progress-glow w-[68%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Course Card 2 -->
+<div class="light-glass-card rounded-xl overflow-hidden group active:scale-[0.98] transition-transform">
+<div class="h-32 w-full relative">
+<img class="w-full h-full object-cover" data-alt="Abstract 3D geometric shapes rendered in a minimalist style with soft, pearlescent textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSOCq7OsZlz_aFowOoBXGTjgRDU4_uaBaHovirQ876SzIZ7E075XFlutKzvkNRBx7oT3E9q6hhvjogCDD9Xz6xJZRhDQMioqg-qeZIE_mQiTptSmddC0N0MR7oHOp5pFFAKynDC9WeRCr_FaRfgs66fxIjTv-IEmUy1V4ruuCsnpEVXAVzc9Ej4D85GuLJh_LplWDaMvcIa_Buqpl-v9TodFSpZKj78aahh49Diwm0i7uKTX682pKOl1MH02pedFsEEQIsQvfVx54"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/90 to-transparent"></div>
+</div>
+<div class="p-lg">
+<div class="flex justify-between items-start mb-sm">
+<h4 class="font-headline-md text-body-lg font-semibold text-on-surface">Machine Learning Foundations</h4>
+<span class="material-symbols-outlined text-outline cursor-pointer" data-icon="more_vert">more_vert</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span>Progress</span>
+<span>32%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary progress-glow w-[32%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recommended for You -->
+<section class="mb-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Recommended for You</h3>
+<div class="flex overflow-x-auto pb-4 gap-gutter snap-x no-scrollbar">
+<!-- Recommended Card 1 -->
+<div class="min-w-[240px] snap-start light-glass-card rounded-xl p-md flex flex-col gap-3">
+<div class="h-28 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist abstract landscape of flowing silk-like waves in shades of indigo and violet." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7kY7RvqEsbrUylORnBCvQs3XBaRpIfhQUo3UQGyKkvpCISdorg-5s9dmxCCYj-0Vcg_tmICDcixR2jK8iPWOBkhRV8gzSB_paG1UKKVmLAPYqC8ZHcyQJ8Ca9oswd7wxaFm5Ij37cBYkRyY1kJxjev9-MLZLfaZGrblbP0KSlXqJ-YKqJWf3Wr6OjLx5DEnNnP-1UOrrDM6k0vkNzEVtPGwtyBWbN8QRibOyrUsyVY--cHiUQG9T81PyUlkEFyGAsLaCEm87CKKs"/>
+</div>
+<div>
+<h5 class="font-label-md text-on-surface font-semibold line-clamp-1">Product Strategy 101</h5>
+<p class="font-label-sm text-on-surface-variant">12 Lessons • 4h 20m</p>
+</div>
+<button class="w-full py-2 bg-primary text-on-primary font-label-sm rounded-xl active:scale-95 transition-transform shadow-sm">Explore</button>
+</div>
+<!-- Recommended Card 2 -->
+<div class="min-w-[240px] snap-start light-glass-card rounded-xl p-md flex flex-col gap-3">
+<div class="h-28 rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A macro photograph of iridescent crystal formations with sharp, clean edges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDeL-MFlbd6T9D3JKZkkcTg4-l9v21xIlG7FevVFHH7xgtOfFCsaj-sWY3M0L4Dw9Pdj8UQaTEpK5-43yhpRqSJQMBnOJhCY-dJjKOAH2kSkvyklEjfCpBez4IjMRACsFe0LyNuAqw9PBiT_ytEby1MUewJp6ydr9DZwRHzdB0HldPwN7zM1UwiElTQDaFV2JeGMlrYnw44V3z9EKYwKTLHBBJ8U4rDGjkk8Q8ZcAmq33z1HC49qMtKDclm8BqPRHlumo8f0kIE8Y"/>
+</div>
+<div>
+<h5 class="font-label-md text-on-surface font-semibold line-clamp-1">Data Visualization Mastery</h5>
+<p class="font-label-sm text-on-surface-variant">8 Lessons • 3h 15m</p>
+</div>
+<button class="w-full py-2 bg-primary text-on-primary font-label-sm rounded-xl active:scale-95 transition-transform shadow-sm">Explore</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center py-3 px-4 bg-surface-container-lowest/90 backdrop-blur-[20px] text-on-surface-variant font-label-sm text-label-sm z-50 rounded-t-xl border-t border-surface-container shadow-[0_-4px_20px_rgba(0,0,0,0.03)]">
+<a class="flex flex-col items-center justify-center text-primary font-semibold px-4 py-1 active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span>Home</span>
+</a>
+<a class="flex flex-col items-center justify-center hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span>Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span>Learning</span>
+</a>
+<a class="flex flex-col items-center justify-center hover:text-primary transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</body></html>
